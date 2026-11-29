@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShiftUp | Traffic Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div>
+            <h1>🚦 ShiftUp</h1>
+            <p>Traffic and Congestion Intelligence</p>
+        </div>
+        <div class="status">● System Online</div>
+    </header>
+
+    <section class="cards">
+
+        <div class="card">
+            <p>Traffic Flow</p>
+            <h2>72%</h2>
+            <span>↑ Smooth movement</span>
+        </div>
+
+        <div class="card">
+            <p>Congestion Level</p>
+            <h2>Moderate</h2>
+            <span class="medium">● Needs monitoring</span>
+        </div>
+
+        <div class="card">
+            <p>Active Incidents</p>
+            <h2>04</h2>
+            <span class="high">● Incidents detected</span>
+        </div>
+
+        <div class="card">
+            <p>Roads Monitored</p>
+            <h2>128</h2>
+            <span>● City network</span>
+        </div>
+
+    </section>
+    <div class="stats-container">
+
+    <div class="stat-card">
+        <h4>Total Vehicles</h4>
+        <h2 id="vehicleCount">1,248</h2>
+        <p>Vehicles monitored</p>
+    </div>
+
+    <div class="stat-card">
+    <h3>Traffic Flow</h3>
+    <h2 id="trafficFlow">45</h2>
+    <p>Vehicles Per Minute</p>
+</div>
+
+    <div class="stat-card">
+        <h4>Congestion Level</h4>
+        <h2 class="high">High</h2>
+        <p>Current road condition</p>
+    </div>
+
+    <div class="stat-card">
+        <h4>Average Speed</h4>
+        <h2>32 km/h</h2>
+        <p>Across monitored roads</p>
+    </div>
+
+</div>
+<div class="signal-section">
+    <h2>Traffic Signal Status</h2>
+
+    <div class="signal-grid">
+        <div class="signal-card">
+            <span class="signal-dot green"></span>
+            <h3>Anna Nagar</h3>
+            <p>Signal Status: Green</p>
+        </div>
+
+        <div class="signal-card">
+            <span class="signal-dot red"></span>
+            <h3>T. Nagar</h3>
+            <p>Signal Status: Red</p>
+        </div>
+
+        <div class="signal-card">
+            <span class="signal-dot yellow"></span>
+            <h3>Guindy</h3>
+            <p>Signal Status: Yellow</p>
+        </div>
+
+        <div class="signal-card">
+            <span class="signal-dot green"></span>
+            <h3>Velachery</h3>
+            <p>Signal Status: Green</p>
+        </div>
+    </div>
+</div>
+
+    <section class="section">
+
+        <h2>📍 Traffic Overview</h2>
+        <p class="live-status">🟢 LIVE TRAFFIC MONITORING</p>
+        <p>City traffic monitoring and congestion status</p>
+        <div class="chart-container">
+            <h3>Traffic Flow Analysis</h3>
+<canvas id="trafficChart"></canvas>
+    <canvas id="trafficChart"></canvas>
+</div>
+    </section>
+
+    <section class="section">
+        <h2>🛣️ Road Status</h2>
+
+        <div class="traffic-list">
+
+            <div class="road">
+                <span>Anna Salai</span>
+                <strong class="high">Heavy Traffic</strong>
+            </div>
+
+            <div class="road">
+                <span>OMR</span>
+                <strong class="medium">Moderate Traffic</strong>
+            </div>
+
+            <div class="road">
+                <span>Mount Road</span>
+                <strong class="low">Low Traffic</strong>
+            </div>
+
+            <div class="road">
+                <span>Velachery Main Road</span>
+                <strong class="high">Heavy Traffic</strong>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>⚠️ Incident Alerts</h2>
+
+        <div class="traffic-list">
+            <div class="road">
+                <span>Accident alert – Anna Salai</span>
+                <strong class="high">High Priority</strong>
+            </div>
+
+            <div class="road">
+                <span>Slow traffic – OMR</span>
+                <strong class="medium">Medium</strong>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        ShiftUp | Traffic and Congestion Intelligence
+    </footer>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('trafficChart');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['8 AM', '9 AM', '10 AM', '11 AM', '12 PM', '1 PM', '2 PM'],
+        datasets: [{
+            label: 'Vehicle Flow',
+            data: [120, 190, 150, 250, 220, 300, 180],
+            borderColor: '#4f46e5',
+            backgroundColor: 'rgba(79, 70, 229, 0.15)',
+            fill: true,
+            tension: 0.4
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+</script>
+<div class="alerts-section">
+    <h2>Congestion Alerts</h2>
+
+    <div class="alert-card high-alert">
+        <div class="alert-info">
+            <h3>High Congestion</h3>
+            <p>Anna Nagar – Heavy traffic detected</p>
+        </div>
+        <span class="alert-badge">HIGH</span>
+    </div>
+
+    <div class="alert-card medium-alert">
+        <div class="alert-info">
+            <h3>Moderate Traffic</h3>
+            <p>T. Nagar – Traffic moving slowly</p>
+        </div>
+        <span class="alert-badge">MEDIUM</span>
+    </div>
+
+    <div class="alert-card low-alert">
+        <div class="alert-info">
+            <h3>Traffic Normal</h3>
+            <p>Velachery – Smooth traffic flow</p>
+        </div>
+        <span class="alert-badge">LOW</span>
+    </div>
+</div>
+<div class="road-section">
+    <h2>Road Information</h2>
+
+    <div class="road-table">
+        <div class="road-row road-heading">
+            <span>Road Name</span>
+            <span>Vehicles</span>
+            <span>Traffic</span>
+        </div>
+
+        <div class="road-row">
+            <span>Anna Nagar</span>
+            <span>450</span>
+            <span class="status-high">High</span>
+        </div>
+
+        <div class="road-row">
+            <span>T. Nagar</span>
+            <span>320</span>
+            <span class="status-medium">Medium</span>
+        </div>
+
+        <div class="road-row">
+            <span>Guindy</span>
+            <span>280</span>
+            <span class="status-low">Low</span>
+        </div>
+
+        <div class="road-row">
+            <span>Velachery</span>
+            <span>198</span>
+            <span class="status-low">Low</span>
+        </div>
+    </div>
+</div>
+<div class="performance-section">
+    <h2>Traffic Performance Summary</h2>
+
+    <div class="performance-grid">
+
+        <div class="performance-card">
+            <h4>Peak Traffic Time</h4>
+            <h2>9:00 AM</h2>
+            <p>Morning peak hours</p>
+        </div>
+
+        <div class="performance-card">
+            <h4>Traffic Flow</h4>
+            <h2>Moderate</h2>
+            <p>Overall road movement</p>
+        </div>
+
+        <div class="performance-card">
+            <h4>Road Efficiency</h4>
+            <h2>78%</h2>
+            <p>Estimated traffic efficiency</p>
+        </div>
+
+    </div>
+</div>
+<!-- LIVE TRAFFIC INTELLIGENCE -->
+<section class="live-traffic-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Live Traffic Intelligence</h2>
+            <p>Real-time city traffic monitoring</p>
+        </div>
+        <span class="live-status">● LIVE MONITORING</span>
+    </div>
+
+    <div class="traffic-map-card">
+
+        <div class="map-header">
+            <h3>Chennai Traffic Overview</h3>
+            <span>Traffic Heatmap</span>
+        </div>
+
+        <div class="traffic-map">
+
+            <div class="map-grid"></div>
+
+            <div class="road road-one"></div>
+            <div class="road road-two"></div>
+            <div class="road road-three"></div>
+            <div class="road road-four"></div>
+
+            <div class="traffic-line line-one"></div>
+            <div class="traffic-line line-two"></div>
+            <div class="traffic-line line-three"></div>
+
+            <span class="map-location anna">Anna Nagar</span>
+            <span class="map-location tnagar">T. Nagar</span>
+            <span class="map-location guindy">Guindy</span>
+            <span class="map-location velachery">Velachery</span>
+
+        </div>
+
+        <div class="map-legend">
+            <span>🟢 Smooth</span>
+            <span>🟡 Moderate</span>
+            <span>🔴 Heavy Traffic</span>
+        </div>
+
+    </div>
+
+</section>
+<!-- CONGESTION PREDICTION -->
+<section class="prediction-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Congestion Prediction</h2>
+            <p>Predicting traffic before it happens</p>
+        </div>
+        <span class="prediction-tag">AI INSIGHTS</span>
+    </div>
+
+    <div class="prediction-grid">
+
+        <div class="prediction-card">
+            <span class="prediction-icon">📍</span>
+            <h3>Anna Nagar</h3>
+            <h2 class="risk-high">HIGH RISK</h2>
+            <p>Expected congestion in next 5 minutes</p>
+            <div class="risk-bar">
+                <div class="risk-fill high-fill"></div>
+            </div>
+            <span class="risk-value">85% Risk Index</span>
+        </div>
+
+        <div class="prediction-card">
+            <span class="prediction-icon">📍</span>
+            <h3>T. Nagar</h3>
+            <h2 class="risk-medium">MODERATE</h2>
+            <p>Traffic density may increase in 10 minutes</p>
+            <div class="risk-bar">
+                <div class="risk-fill medium-fill"></div>
+            </div>
+            <span class="risk-value">62% Risk Index</span>
+        </div>
+
+        <div class="prediction-card">
+            <span class="prediction-icon">📍</span>
+            <h3>Guindy</h3>
+            <h2 class="risk-low">LOW RISK</h2>
+            <p>Traffic flow expected to remain stable</p>
+            <div class="risk-bar">
+                <div class="risk-fill low-fill"></div>
+            </div>
+            <span class="risk-value">25% Risk Index</span>
+        </div>
+
+    </div>
+
+    <div class="prediction-insight">
+        <span>⚡</span>
+        <div>
+            <h3>ShiftUp Smart Insight</h3>
+            <p>Anna Nagar shows a high congestion risk.
+            Consider alternative routes to avoid possible delays.</p>
+        </div>
+    </div>
+
+</section>
+<!-- SMART ROUTE IQ -->
+<section class="route-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Smart Route IQ</h2>
+            <p>Find smarter routes. Save travel time.</p>
+        </div>
+        <span class="route-tag">ROUTE OPTIMIZATION</span>
+    </div>
+
+    <div class="route-container">
+
+        <div class="route-card recommended">
+
+            <div class="route-top">
+                <span>⭐ RECOMMENDED</span>
+                <span class="route-icon">🚀</span>
+            </div>
+
+            <h3>Route A</h3>
+            <p>Anna Nagar → Guindy</p>
+
+            <div class="route-details">
+                <div>
+                    <h2>18 min</h2>
+                    <small>Estimated time</small>
+                </div>
+                <div>
+                    <h2>8.5 km</h2>
+                    <small>Distance</small>
+                </div>
+            </div>
+
+            <div class="route-status green">
+                ● Low Traffic
+            </div>
+
+            <button class="route-button">
+                Select Route
+            </button>
+
+        </div>
+
+
+        <div class="route-card">
+
+            <div class="route-top">
+                <span>ALTERNATIVE 1</span>
+                <span class="route-icon">🛣️</span>
+            </div>
+
+            <h3>Route B</h3>
+            <p>Anna Nagar → Guindy</p>
+
+            <div class="route-details">
+                <div>
+                    <h2>25 min</h2>
+                    <small>Estimated time</small>
+                </div>
+                <div>
+                    <h2>10.2 km</h2>
+                    <small>Distance</small>
+                </div>
+            </div>
+
+            <div class="route-status yellow">
+                ● Moderate Traffic
+            </div>
+
+            <button class="route-button">
+                Select Route
+            </button>
+
+        </div>
+
+
+        <div class="route-card">
+
+            <div class="route-top">
+                <span>ALTERNATIVE 2</span>
+                <span class="route-icon">🚗</span>
+            </div>
+
+            <h3>Route C</h3>
+            <p>Anna Nagar → Guindy</p>
+
+            <div class="route-details">
+                <div>
+                    <h2>35 min</h2>
+                    <small>Estimated time</small>
+                </div>
+                <div>
+                    <h2>12.8 km</h2>
+                    <small>Distance</small>
+                </div>
+            </div>
+
+            <div class="route-status red">
+                ● Heavy Traffic
+            </div>
+
+            <button class="route-button">
+                Select Route
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="route-insight">
+        💡 ShiftUp Insight:
+        Recommended Route A may save 17 minutes compared
+        with Route C.
+    </div>
+
+</section>
+<!-- INCIDENT RADAR -->
+<section class="incident-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>🚨 Incident Radar</h2>
+            <p>Intelligent incident monitoring & response center</p>
+        </div>
+        <span class="incident-live">● RADAR ACTIVE</span>
+    </div>
+
+    <!-- ALERT SUMMARY -->
+    <div class="incident-summary">
+
+        <div class="incident-stat critical-stat">
+            <span>🔴</span>
+            <h2>02</h2>
+            <p>Critical Alerts</p>
+        </div>
+
+        <div class="incident-stat warning-stat">
+            <span>🟠</span>
+            <h2>03</h2>
+            <p>Warning Alerts</p>
+        </div>
+
+        <div class="incident-stat safe-stat">
+            <span>🟢</span>
+            <h2>08</h2>
+            <p>Normal Zones</p>
+        </div>
+
+        <div class="incident-stat response-stat">
+            <span>⚡</span>
+            <h2>04</h2>
+            <p>Actions Suggested</p>
+        </div>
+
+    </div>
+
+    <!-- INCIDENT ALERTS -->
+    <div class="incident-main">
+
+        <div class="incident-list">
+
+            <div class="incident-heading">
+                <h3>Priority Alerts</h3>
+                <span>Sample Event Feed</span>
+            </div>
+
+            <div class="alert-item critical-alert">
+                <div class="alert-symbol">🚧</div>
+                <div class="alert-content">
+                    <h4>Possible Road Blockage</h4>
+                    <p>Anna Nagar Main Road</p>
+                    <span>HIGH PRIORITY · 2 min ago</span>
+                </div>
+                <span class="alert-label red-label">CRITICAL</span>
+            </div>
+
+            <div class="alert-item warning-alert">
+                <div class="alert-symbol">🚗</div>
+                <div class="alert-content">
+                    <h4>Sudden Traffic Surge</h4>
+                    <p>T. Nagar Junction</p>
+                    <span>MEDIUM PRIORITY · 5 min ago</span>
+                </div>
+                <span class="alert-label orange-label">WARNING</span>
+            </div>
+
+            <div class="alert-item critical-alert">
+                <div class="alert-symbol">⚠️</div>
+                <div class="alert-content">
+                    <h4>Unusual Speed Reduction</h4>
+                    <p>Guindy Industrial Area</p>
+                    <span>HIGH PRIORITY · 8 min ago</span>
+                </div>
+                <span class="alert-label red-label">CRITICAL</span>
+            </div>
+
+            <div class="alert-item normal-alert">
+                <div class="alert-symbol">✅</div>
+                <div class="alert-content">
+                    <h4>Traffic Flow Restored</h4>
+                    <p>Velachery Main Road</p>
+                    <span>ZONE STATUS · 12 min ago</span>
+                </div>
+                <span class="alert-label green-label">RESOLVED</span>
+            </div>
+
+        </div>
+
+        <!-- SMART RESPONSE -->
+        <div class="smart-response">
+
+            <span class="response-icon">🧠</span>
+
+            <h3>ShiftUp Smart Response</h3>
+
+            <p>
+                Anomaly detected in Anna Nagar.
+                Consider monitoring nearby junctions
+                and suggesting alternative routes.
+            </p>
+
+            <div class="response-box">
+                <span>RECOMMENDED ACTION</span>
+                <h4>Activate Route Diversion</h4>
+                <p>Guide vehicles towards less congested roads.</p>
+            </div>
+
+            <div class="response-box">
+                <span>RISK LEVEL</span>
+                <h4 class="risk-text">High Priority</h4>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- EVENT TIMELINE -->
+    <div class="event-timeline">
+
+        <h3>Incident Activity Timeline</h3>
+
+        <div class="timeline-item">
+            <span class="timeline-dot red-dot"></span>
+            <div>
+                <h4>Traffic Anomaly Detected</h4>
+                <p>Anna Nagar · Sample event</p>
+                <small>10:42 AM</small>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <span class="timeline-dot orange-dot"></span>
+            <div>
+                <h4>Congestion Risk Increased</h4>
+                <p>T. Nagar · Sample event</p>
+                <small>10:45 AM</small>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <span class="timeline-dot green-dot"></span>
+            <div>
+                <h4>Traffic Flow Stabilized</h4>
+                <p>Velachery · Sample event</p>
+                <small>10:48 AM</small>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+<!-- TRAFFIC ANALYTICS -->
+<section class="analytics-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Traffic Analytics & Intelligence</h2>
+            <p>Understand traffic patterns through intelligent data analysis</p>
+        </div>
+        <span class="analytics-tag">DATA INSIGHTS</span>
+    </div>
+
+    <!-- ANALYTICS METRICS -->
+    <div class="analytics-metrics">
+
+        <div class="analytics-card">
+            <span>🚘</span>
+            <p>Total Vehicles</p>
+            <h2>12,840</h2>
+            <small>Sample monitored volume</small>
+        </div>
+
+        <div class="analytics-card">
+            <span>⚡</span>
+            <p>Average Speed</p>
+            <h2 id="averageSpeed">35 <span>km/h</span></h2>
+            <small>Sample city average</small>
+        </div>
+
+        <div class="analytics-card">
+            <span>📊</span>
+            <p>Traffic Density</p>
+            <h2>68%</h2>
+            <small>Illustrative density index</small>
+        </div>
+
+        <div class="analytics-card">
+            <span>⏱️</span>
+            <p>Peak Delay</p>
+            <h2>18 min</h2>
+            <small>Illustrative delay estimate</small>
+        </div>
+
+    </div>
+
+    <!-- TRAFFIC FLOW CHART -->
+    <div class="analytics-chart-grid">
+
+        <div class="analytics-panel">
+            <div class="analytics-panel-heading">
+                <div>
+                    <h3>Traffic Flow Trends</h3>
+                    <p>Hourly vehicle movement</p>
+                </div>
+                <span>24 HOURS</span>
+            </div>
+
+            <div class="bar-chart">
+
+                <div class="bar-item">
+                    <div class="bar bar-1"></div>
+                    <small>6 AM</small>
+                </div>
+
+                <div class="bar-item">
+                    <div class="bar bar-2"></div>
+                    <small>8 AM</small>
+                </div>
+
+                <div class="bar-item">
+                    <div class="bar bar-3"></div>
+                    <small>10 AM</small>
+                </div>
+
+                <div class="bar-item">
+                    <div class="bar bar-4"></div>
+                    <small>12 PM</small>
+                </div>
+
+                <div class="bar-item">
+                    <div class="bar bar-5"></div>
+                    <small>2 PM</small>
+                </div>
+
+                <div class="bar-item">
+                    <div class="bar bar-6"></div>
+                    <small>4 PM</small>
+                </div>
+
+                <div class="bar-item">
+                    <div class="bar bar-7"></div>
+                    <small>6 PM</small>
+                </div>
+
+                <div class="bar-item">
+                    <div class="bar bar-8"></div>
+                    <small>8 PM</small>
+                </div>
+
+            </div>
+
+            <div class="chart-legend">
+                <span>●</span> Vehicle volume index
+            </div>
+        </div>
+
+        <!-- CONGESTION DISTRIBUTION -->
+        <div class="analytics-panel">
+            <div class="analytics-panel-heading">
+                <div>
+                    <h3>Congestion Distribution</h3>
+                    <p>Road condition breakdown</p>
+                </div>
+            </div>
+
+            <div class="distribution-item">
+                <div>
+                    <span>Heavy Traffic</span>
+                    <b>25%</b>
+                </div>
+                <div class="distribution-track">
+                    <div class="distribution-fill heavy-fill"></div>
+                </div>
+            </div>
+
+            <div class="distribution-item">
+                <div>
+                    <span>Moderate Traffic</span>
+                    <b>45%</b>
+                </div>
+                <div class="distribution-track">
+                    <div class="distribution-fill moderate-fill"></div>
+                </div>
+            </div>
+
+            <div class="distribution-item">
+                <div>
+                    <span>Smooth Traffic</span>
+                    <b>30%</b>
+                </div>
+                <div class="distribution-track">
+                    <div class="distribution-fill smooth-fill"></div>
+                </div>
+            </div>
+
+            <div class="analytics-note">
+                Traffic conditions across monitored road segments.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PEAK HOUR INSIGHTS -->
+    <div class="peak-hour-panel">
+
+        <div>
+            <span class="peak-label">PEAK HOUR INSIGHT</span>
+            <h3>Evening Rush Hour</h3>
+            <p>6:00 PM – 8:00 PM</p>
+        </div>
+
+        <div class="peak-highlight">
+            <span>⚠️</span>
+            <div>
+                <h4>High Traffic Activity</h4>
+                <p>Monitor road density and prepare alternative routes during peak hours.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+<!-- STEP 6: ECO MOBILITY INTELLIGENCE -->
+
+<section class="eco-section" id="eco-mobility">
+
+    <div class="eco-header">
+        <div>
+            <span class="eco-tag">SUSTAINABLE TRANSPORT</span>
+            <h2>🌱 Eco Mobility Intelligence</h2>
+            <p>Smarter Routes. Cleaner Cities. Greener Future.</p>
+        </div>
+        <span class="eco-status">● LIVE ECO ANALYTICS</span>
+    </div>
+
+    <div class="eco-cards">
+
+        <div class="eco-card">
+            <div class="eco-icon">🌍</div>
+            <p>Carbon Emission Saved</p>
+            <h3>24.8 <small>kg</small></h3>
+            <span class="eco-positive">↑ 18.5% improvement</span>
+        </div>
+
+        <div class="eco-card">
+            <div class="eco-icon">⛽</div>
+            <p>Fuel Saved</p>
+            <h3>12.5 <small>Litres</small></h3>
+            <span class="eco-positive">↑ 12% efficiency</span>
+        </div>
+
+        <div class="eco-card">
+            <div class="eco-icon">🌳</div>
+            <p>Eco Sustainability Score</p>
+            <h3>92<small>/100</small></h3>
+            <span class="eco-positive">Excellent Performance</span>
+        </div>
+
+    </div>
+
+    <div class="green-route">
+        <div>
+            <span class="eco-tag">AI POWERED RECOMMENDATION</span>
+            <h3>🍃 Green Route Recommendation</h3>
+            <p>Discover routes with lower fuel consumption,
+            reduced traffic and minimum carbon emissions.</p>
+        </div>
+
+        <button onclick="findGreenRoute()">
+            FIND GREENEST ROUTE →
+        </button>
+
+        <div id="green-result"></div>
+    </div>
+
+</section>
+<!-- STEP 7: INCIDENT DETECTION & ALERT CENTER -->
+
+<section class="incident-section" id="incident-center">
+
+    <div class="incident-header">
+        <div>
+            <span class="incident-tag">REAL-TIME MONITORING</span>
+            <h2>🚨 Incident Detection & Alert Center</h2>
+            <p>AI-powered road incident monitoring and emergency alerts.</p>
+        </div>
+        <span class="incident-live">● SYSTEM ACTIVE</span>
+    </div>
+
+    <div class="incident-stats">
+
+        <div class="incident-card critical">
+            <span class="incident-icon">🚨</span>
+            <p>Critical Incidents</p>
+            <h3>04</h3>
+            <span>Immediate attention required</span>
+        </div>
+
+        <div class="incident-card warning">
+            <span class="incident-icon">🚧</span>
+            <p>Road Blockages</p>
+            <h3>08</h3>
+            <span>Route disruption detected</span>
+        </div>
+
+        <div class="incident-card signal">
+            <span class="incident-icon">🚦</span>
+            <p>Signal Failures</p>
+            <h3>03</h3>
+            <span>Traffic signal issues</span>
+        </div>
+
+    </div>
+
+    <div class="incident-feed">
+
+        <div class="feed-heading">
+            <h3>Live Incident Feed</h3>
+            <span>RECENT ALERTS</span>
+        </div>
+
+        <div class="incident-item">
+            <div class="feed-icon">🚨</div>
+            <div class="incident-info">
+                <h4>Accident Detected</h4>
+                <p>Anna Salai, Chennai</p>
+                <small>2 minutes ago</small>
+            </div>
+            <span class="priority critical-text">CRITICAL</span>
+            <button onclick="resolveIncident(this)">Resolve</button>
+        </div>
+
+        <div class="incident-item">
+            <div class="feed-icon">🚧</div>
+            <div class="incident-info">
+                <h4>Road Block Detected</h4>
+                <p>OMR, Chennai</p>
+                <small>5 minutes ago</small>
+            </div>
+            <span class="priority warning-text">HIGH</span>
+            <button onclick="resolveIncident(this)">Resolve</button>
+        </div>
+
+        <div class="incident-item">
+            <div class="feed-icon">🚦</div>
+            <div class="incident-info">
+                <h4>Traffic Signal Failure</h4>
+                <p>Velachery, Chennai</p>
+                <small>8 minutes ago</small>
+            </div>
+            <span class="priority signal-text">MEDIUM</span>
+            <button onclick="resolveIncident(this)">Resolve</button>
+        </div>
+
+    </div>
+
+</section>
+<!-- STEP 8: AI TRAFFIC PREDICTION & ANALYTICS -->
+
+<section class="ai-traffic-section" id="ai-traffic">
+
+    <div class="ai-traffic-header">
+        <div>
+            <span class="ai-traffic-tag">ARTIFICIAL INTELLIGENCE</span>
+            <h2>🧠 AI Traffic Prediction & Analytics</h2>
+            <p>Predicting traffic patterns with intelligent analytics.</p>
+        </div>
+        <span class="ai-live">● AI ENGINE ACTIVE</span>
+    </div>
+
+    <!-- PREDICTION CARDS -->
+
+    <div class="ai-prediction-cards">
+
+        <div class="ai-prediction-card">
+            <span>🚗</span>
+            <p>Predicted Congestion</p>
+            <h3>HIGH</h3>
+            <small>Expected traffic level</small>
+        </div>
+
+        <div class="ai-prediction-card">
+            <span>⏱️</span>
+            <p>Expected Travel Time</p>
+            <h3>28 <small>min</small></h3>
+            <small>Estimated journey duration</small>
+        </div>
+
+        <div class="ai-prediction-card">
+            <span>🎯</span>
+            <p>AI Confidence Score</p>
+            <h3>94%</h3>
+            <small>Demo prediction confidence</small>
+        </div>
+
+    </div>
+
+    <!-- TRAFFIC FORECAST CHART -->
+
+    <div class="ai-forecast-panel">
+
+        <div class="ai-panel-heading">
+            <div>
+                <h3>📊 Traffic Flow Forecast</h3>
+                <p>Predicted traffic intensity throughout the day</p>
+            </div>
+            <span class="ai-chart-label">24 HOUR FORECAST</span>
+        </div>
+
+        <div class="ai-chart">
+
+            <div class="ai-bar-group">
+                <div class="ai-bar" style="height:35%">
+                    <span>35%</span>
+                </div>
+                <small>6 AM</small>
+            </div>
+
+            <div class="ai-bar-group">
+                <div class="ai-bar" style="height:75%">
+                    <span>75%</span>
+                </div>
+                <small>9 AM</small>
+            </div>
+
+            <div class="ai-bar-group">
+                <div class="ai-bar" style="height:55%">
+                    <span>55%</span>
+                </div>
+                <small>12 PM</small>
+            </div>
+
+            <div class="ai-bar-group">
+                <div class="ai-bar" style="height:45%">
+                    <span>45%</span>
+                </div>
+                <small>3 PM</small>
+            </div>
+
+            <div class="ai-bar-group">
+                <div class="ai-bar" style="height:90%">
+                    <span>90%</span>
+                </div>
+                <small>6 PM</small>
+            </div>
+
+            <div class="ai-bar-group">
+                <div class="ai-bar" style="height:65%">
+                    <span>65%</span>
+                </div>
+                <small>9 PM</small>
+            </div>
+
+        </div>
+
+        <div class="ai-chart-legend">
+            <span>🟢 Low Traffic</span>
+            <span>🟡 Moderate</span>
+            <span>🔴 High Traffic</span>
+        </div>
+
+    </div>
+
+    <!-- AI INSIGHT -->
+
+    <div class="ai-insight-panel">
+
+        <div class="ai-insight-icon">🤖</div>
+
+        <div class="ai-insight-content">
+            <span class="ai-traffic-tag">AI GENERATED INSIGHT</span>
+            <h3>Smart Traffic Insight</h3>
+
+            <p>
+                Evening peak hours are expected to experience
+                increased congestion. Consider alternative routes
+                to reduce travel delays.
+            </p>
+
+            <button onclick="analyzeTraffic()">
+                ANALYZE TRAFFIC →
+            </button>
+
+            <div id="ai-analysis-result"></div>
+        </div>
+
+    </div>
+
+</section>
+<!-- STEP 9: EMERGENCY VEHICLE PRIORITY SYSTEM -->
+
+<section class="emergency-section" id="emergency-system">
+
+    <div class="emergency-header">
+        <div>
+            <span class="emergency-tag">MISSION CRITICAL OPERATIONS</span>
+            <h2>🚑 Emergency Vehicle Priority System</h2>
+            <p>AI-powered emergency response and intelligent traffic coordination.</p>
+        </div>
+        <span class="emergency-live">● EMERGENCY NETWORK ACTIVE</span>
+    </div>
+
+    <div class="emergency-stats">
+
+        <div class="emergency-card">
+            <span>🚑</span>
+            <p>Active Ambulances</p>
+            <h3>06</h3>
+            <small>Vehicles on duty</small>
+        </div>
+
+        <div class="emergency-card">
+            <span>🟢</span>
+            <p>Green Corridors</p>
+            <h3>03</h3>
+            <small>Priority routes active</small>
+        </div>
+
+        <div class="emergency-card">
+            <span>⏱️</span>
+            <p>Avg Response Time</p>
+            <h3>08 <small>min</small></h3>
+            <small>Demo performance metric</small>
+        </div>
+
+    </div>
+
+    <div class="emergency-control">
+
+        <div class="emergency-control-heading">
+            <div>
+                <span class="emergency-tag">AI DISPATCH CENTER</span>
+                <h3>Emergency Dispatch Control</h3>
+            </div>
+            <span class="dispatch-status">READY</span>
+        </div>
+
+        <div class="dispatch-item">
+            <div class="dispatch-icon">🚑</div>
+            <div class="dispatch-details">
+                <h4>Ambulance - AMB 102</h4>
+                <p>Anna Nagar → Apollo Hospital</p>
+                <small>Priority: Critical</small>
+            </div>
+            <span class="emergency-priority">HIGH PRIORITY</span>
+        </div>
+
+        <div class="dispatch-item">
+            <div class="dispatch-icon">🚒</div>
+            <div class="dispatch-details">
+                <h4>Fire Truck - FT 205</h4>
+                <p>Velachery → Emergency Zone</p>
+                <small>Priority: High</small>
+            </div>
+            <span class="emergency-priority">HIGH PRIORITY</span>
+        </div>
+
+        <div class="dispatch-item">
+            <div class="dispatch-icon">🚓</div>
+            <div class="dispatch-details">
+                <h4>Police Unit - PU 301</h4>
+                <p>Adyar → Central Control</p>
+                <small>Priority: Medium</small>
+            </div>
+            <span class="emergency-normal">NORMAL</span>
+        </div>
+
+        <button class="green-corridor-btn" onclick="activateGreenCorridor()">
+            🟢 ACTIVATE GREEN CORRIDOR →
+        </button>
+
+        <div id="corridor-result"></div>
+
+    </div>
+
+    <div class="emergency-bottom">
+        <span>🛡️ AI EMERGENCY RESPONSE</span>
+        <h3>Every Second Saves a Life.</h3>
+        <p>Intelligent traffic coordination for faster emergency response.</p>
+    </div>
+
+</section>
+<!-- STEP 10: SMART CITY COMMAND CENTER -->
+
+<section class="command-section" id="command-center">
+
+    <div class="command-header">
+        <div>
+            <span class="command-tag">CENTRAL INTELLIGENCE HUB</span>
+            <h2>🏙️ Smart City Command Center</h2>
+            <p>Unified intelligence. Connected mobility. Smarter cities.</p>
+        </div>
+
+        <span class="command-live">● CONTROL CENTER ONLINE</span>
+    </div>
+
+    <!-- OVERVIEW -->
+
+    <div class="command-overview">
+
+        <div class="command-main-card">
+            <span>🌐</span>
+            <p>Traffic Intelligence Network</p>
+            <h3>OPERATIONAL</h3>
+            <small>Unified traffic monitoring interface</small>
+        </div>
+
+        <div class="command-mini-card">
+            <span>🧠</span>
+            <h3>AI</h3>
+            <p>Intelligence Engine</p>
+        </div>
+
+        <div class="command-mini-card">
+            <span>🛣️</span>
+            <h3>Smart</h3>
+            <p>Route Network</p>
+        </div>
+
+    </div>
+
+    <!-- SYSTEM HEALTH -->
+
+    <div class="system-health">
+
+        <div class="command-title">
+            <h3>⚙️ System Health Monitor</h3>
+            <span>DEMO STATUS</span>
+        </div>
+
+        <div class="health-row">
+            <div class="health-label">
+                <span>Traffic Intelligence UI</span>
+                <strong>100%</strong>
+            </div>
+            <div class="health-track">
+                <div class="health-fill" style="width:100%"></div>
+            </div>
+        </div>
+
+        <div class="health-row">
+            <div class="health-label">
+                <span>AI Analytics Interface</span>
+                <strong>94%</strong>
+            </div>
+            <div class="health-track">
+                <div class="health-fill" style="width:94%"></div>
+            </div>
+        </div>
+
+        <div class="health-row">
+            <div class="health-label">
+                <span>Emergency Response Interface</span>
+                <strong>90%</strong>
+            </div>
+            <div class="health-track">
+                <div class="health-fill" style="width:90%"></div>
+            </div>
+        </div>
+
+        <div class="health-row">
+            <div class="health-label">
+                <span>Backend Integration</span>
+                <strong>Pending</strong>
+            </div>
+            <div class="health-track">
+                <div class="health-fill pending-fill" style="width:20%"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MODULE OVERVIEW -->
+
+    <div class="command-modules">
+
+        <div class="command-title">
+            <h3>🚀 Intelligence Modules</h3>
+            <span>PROJECT OVERVIEW</span>
+        </div>
+
+        <div class="module-grid">
+
+            <div class="module-item">
+                <span>📊</span>
+                <h4>Performance Analytics</h4>
+                <small>Monitoring interface</small>
+            </div>
+
+            <div class="module-item">
+                <span>🛣️</span>
+                <h4>Smart Route IQ</h4>
+                <small>Route intelligence</small>
+            </div>
+
+            <div class="module-item">
+                <span>🌱</span>
+                <h4>Eco Mobility</h4>
+                <small>Sustainability analytics</small>
+            </div>
+
+            <div class="module-item">
+                <span>🚨</span>
+                <h4>Incident Detection</h4>
+                <small>Alert management</small>
+            </div>
+
+            <div class="module-item">
+                <span>🧠</span>
+                <h4>AI Prediction</h4>
+                <small>Traffic forecasting</small>
+            </div>
+
+            <div class="module-item">
+                <span>🚑</span>
+                <h4>Emergency Priority</h4>
+                <small>Emergency coordination</small>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SYSTEM DIAGNOSTICS -->
+
+    <div class="diagnostic-panel">
+        <div>
+            <span class="command-tag">SYSTEM DIAGNOSTICS</span>
+            <h3>Ready for Intelligent Mobility?</h3>
+            <p>Run a demo interface check across your dashboard modules.</p>
+        </div>
+
+        <button onclick="runSystemCheck()">
+            RUN SYSTEM CHECK →
+        </button>
+
+        <div id="system-check-result"></div>
+    </div>
+
+    <!-- FINAL BANNER -->
+
+    <div class="command-footer">
+    <span>SMART TRAFFIC INTELLIGENCE SYSTEM</span>
+
+    <h2>Intelligent Mobility. Smarter Decisions.</h2>
+
+    <p>
+        AI-powered traffic monitoring, route optimization
+        and sustainable urban mobility.
+    </p>
+
+    <div class="footer-symbols">
+        🌐 &nbsp; 🚦 &nbsp; 🧠 &nbsp; 🌱
+    </div>
+
+    <div class="footer-credit">
+        Powered by Artificial Intelligence
+    </div>
+</div>
+
+</section>
+<script>
+async function loadTrafficData() {
+    try {
+        const response = await fetch("http://127.0.0.1:5000/api/traffic");
+        const data = await response.json();
+
+        document.getElementById("vehicleCount").textContent =
+            data.vehicle_count.toLocaleString();
+
+        document.getElementById("averageSpeed").textContent =
+            data.average_speed;
+
+        document.querySelector(".medium").textContent =
+    data.congestion;
+            console.log("ShiftUp Live Data:", data);
+
+    } catch (error) {
+        console.error("Backend Error:", error);
+    }
+}
+
+loadTrafficData();
+setInterval(loadTrafficData, 5000);
+fetch("http://127.0.0.1:5000/")
+.then(response => response.json())
+.then(data => {
+    console.log("Backend Connected:", data);
+})
+.catch(error => {
+    console.log("Backend Error:", error);
+});
+setInterval(loadTrafficData, 5000);
+</script>
+<div id="lastUpdated" style="text-align:right; color:#94a3b8; margin-top:10px;">
+    Last updated: --
+</div>
+<script>
+function updateClock() {
+    const now = new Date();
+    document.getElementById("lastUpdated").innerText =
+        "Last updated: " + now.toLocaleTimeString();
+}
+updateClock();
+setInterval(updateClock, 1000);
+fetch("http://127.0.0.1:5000")
+.then(response => response.text())
+.then(data => console.log("Backend Connected:", data))
+.catch(error => console.error("Connection Failed:", error));
+</script>
+<section class="incident-section">
+  <h2>🚨 Live Incident Detection</h2>
+  <p>Real-Time Traffic Monitoring</p>
+
+  <div class="incident-cards">
+    <div class="incident-card">
+      <h3>🚗 Accident Alert</h3>
+      <p id="accident">Monitoring...</p>
+    </div>
+
+    <div class="incident-card">
+      <h3>🚦 Traffic Congestion</h3>
+      <p id="congestion">Monitoring...</p>
+    </div>
+
+    <div class="incident-card">
+      <h3>🛣️ Road Blockage</h3>
+      <p id="blockage">Monitoring...</p>
+    </div>
+  </div>
+
+  <p id="live-status">🟢 Monitoring Active</p>
+</section>
+
+<style>
+.incident-section {
+  padding: 25px;
+  color: white;
+  background: #111827;
+  border-radius: 16px;
+  margin: 20px 0;
+}
+.incident-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 15px;
+}
+.incident-card {
+  background: #1f2937;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid #00d4ff;
+}
+.incident-card p { color: #9ca3af; }
+#live-status { color: #22c55e; }
+</style>
+</body>
+</html>
